@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSTXRM ELECTRON STARTER</title>
+    <style>
+        /* Base Reset to prevent inheritance */
+        * { box-sizing: border-box; }
+
+        /* Splash Screen - Fixed Position Overlay */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Ensure it stays on top */
+        }
+
+        /* The container for the splash content */
+        .splash-content {
+            width: 450px;
+            padding: 2.5rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        /* React Mount - Empty until boot */
+        #app-mount {
+            width: 100vw;
+            height: 100vh;
+            /* Reset styles so it doesn't inherit splash styles */
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen isolated from React -->
+    <div id="splash-screen">
+        <div class="splash-content" id="splash-container">
+            <div style="width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top: 3px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1.5rem;"></div>
+            <div style="font-weight: 700; margin-bottom: 0.5rem;" data-i18n="title">CSTXRM ELECTRON STARTER</div>
+            <div id="logs" style="font-size: 0.75rem; text-align: left; background: #f1f5f9; padding: 1rem; border-radius: 8px; margin: 1.5rem 0;">
+                <div>>> Loading UI Framework...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- React Mount Point -->
+    <div id="app-mount"></div>
+
+    <script>
+        // Language logic remains identical...
+        function toggleLanguage() { /* ... */ }
+        window.onerror = function(msg) {
+            document.getElementById('splash-screen').innerHTML = `Error: ${msg}`;
+        };
+    </script>
+    <script type="module" src="/src/renderer.ts"></script>
+</body>
+</html>

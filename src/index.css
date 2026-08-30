@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/*
+Enterprise Dark Theme
+
+Goals
+
+- Neutral dark surfaces
+- Strong information hierarchy
+- Consistent spacing perception
+- Professional enterprise feel
+- Zero gimmicks
+*/
+
+@theme {
+
+/* =======================================================
+Typography
+(untouched)
+======================================================= */
+
+--font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+--font-mono: "IBM Plex Mono", "Cascadia Code", "Consolas", monospace;
+
+/* =======================================================
+Base Colors
+======================================================= */
+
+--color-background: #0f141a;
+
+--color-surface: #151b23;
+--color-surface-hover: #1b232d;
+--color-surface-active: #222c38;
+--color-surface-muted: #1b222c;
+
+/* =======================================================
+Borders
+======================================================= */
+
+--color-border: #2b3542;
+--color-border-muted: #222b35;
+--color-border-strong: #3b4756;
+
+--color-border-active: #3b82f6;
+
+/* =======================================================
+Brand
+======================================================= */
+
+--color-primary: #3b82f6;
+--color-primary-hover: #60a5fa;
+--color-primary-active: #2563eb;
+
+--color-primary-soft: #172d4d;
+
+/* =======================================================
+Status
+======================================================= */
+
+--color-success: #22c55e;
+--color-success-soft: #15351f;
+
+--color-warning: #f59e0b;
+--color-warning-soft: #3a2b0f;
+
+--color-danger: #ef4444;
+--color-danger-soft: #3a181b;
+
+/* =======================================================
+Text
+======================================================= */
+
+--color-text: #e5e7eb;
+--color-text-muted: #94a3b8;
+--color-text-subtle: #64748b;
+--color-text-disabled: #475569;
+--color-text-inverse: #0f141a;
+
+/* =======================================================
+Shadows
+======================================================= */
+
+--shadow-xs:
+0 1px 1px rgba(0,0,0,.18);
+
+--shadow-sm:
+0 1px 2px rgba(0,0,0,.24);
+
+--shadow:
+0 2px 6px rgba(0,0,0,.30);
+
+--shadow-md:
+0 6px 18px rgba(0,0,0,.36);
+
+--shadow-lg:
+0 12px 30px rgba(0,0,0,.42);
+
+/* =======================================================
+Radius
+======================================================= */
+
+--radius-xs: .25rem;
+--radius-sm: .375rem;
+--radius-md: .5rem;
+--radius-lg: .75rem;
+--radius-xl: 1rem;
+
+/* =======================================================
+Rings
+======================================================= */
+
+--default-ring-width: 2px;
+--default-ring-color: rgba(59,130,246,.28);
+
+/* =======================================================
+Transition Defaults
+======================================================= */
+
+--default-transition-duration: 120ms;
+--default-transition-timing-function: cubic-bezier(.2,.8,.2,1);
+}
+
+/* ==========================================================
+Root
+========================================================== */
+
+html,
+body,
+#root {
+
+width:100%;
+height:100%;
+
+margin:0;
+padding:0;
+
+overflow:hidden;
+
+background:var(--color-background);
+
+}
+
+/* ==========================================================
+Body
+========================================================== */
+
+body{
+
+background:var(--color-background);
+
+color:var(--color-text);
+
+font-family:var(--font-sans);
+
+font-size:14px;
+
+text-rendering:optimizeLegibility;
+
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+
+accent-color:var(--color-primary);
+
+}
+
+/* ==========================================================
+Selection
+========================================================== */
+
+::selection{
+
+background:var(--color-primary);
+
+color:white;
+
+}
+
+/* ==========================================================
+Buttons
+========================================================== */
+
+button{
+
+font-family:inherit;
+
+cursor:pointer;
+
+transition:
+    background-color .12s,
+    border-color .12s,
+    color .12s,
+    box-shadow .12s,
+    opacity .12s;
+
+}
+
+button:disabled{
+
+cursor:not-allowed;
+
+}
+
+/* ==========================================================
+Inputs
+========================================================== */
+
+input,
+textarea,
+select{
+
+font:inherit;
+
+color:inherit;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+color:var(--color-text-subtle);
+
+}
+
+/* ==========================================================
+Focus
+========================================================== */
+
+:focus-visible{
+
+outline:none;
+
+box-shadow:
+    0 0 0 2px rgba(59,130,246,.28);
+
+}
+
+/* ==========================================================
+Scrollbars
+========================================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111820;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#34404e;
+
+border:2px solid #111820;
+
+border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#4b5969;
+
+}
+
+::-webkit-scrollbar-corner{
+
+background:#111820;
+
+}
+
+/* ==========================================================
+Native Controls
+========================================================== */
+
+hr{
+
+border:none;
+
+border-top:1px solid var(--color-border-muted);
+
+}
+
+fieldset{
+
+border:1px solid var(--color-border);
+
+}
+
+img{
+
+user-select:none;
+
+}
+
+svg{
+
+flex-shrink:0;
+
+}
+
+/* ==========================================================
+Better Defaults
+========================================================== */
+
+*,
+*::before,
+*::after{
+
+box-sizing:border-box;
+
+}
+
+:disabled{
+
+opacity:.55;
+
+}
+
+::placeholder{
+
+opacity:1;
+
+}
+
+span {
+    font-size: O.7rem;
+}

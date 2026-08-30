@@ -1,0 +1,9 @@
+{
+  "git.decorations.enabled": true,
+"scm.diffDecorations": "all",
+"i18n-ally.localesPaths": [
+	"src/frontend/components/i18n",
+	"src/frontend/components/i18n/locales",
+	"out/repair_shop_os_reloaded-win32-x64/locales"
+]
+}
